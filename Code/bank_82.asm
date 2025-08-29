@@ -379,7 +379,7 @@ Subscreen:
 .not_fading
 	REP #$30
 	LDA !W_Pause_screen : ASL : TAX
-	LDA .screen_type,x : STA !W_Screen_type
+	LDA.l .screen_type,x : STA !W_Screen_type ; added .l so that asar output matches xkas output
 	JSR .draw_current_screen
 .end
    !plb
@@ -392,12 +392,14 @@ Subscreen:
 	JSR ($0000,x)
 	RTS
 
+print pc, " ~~~~~~~~~~~~~~~~~~~~~~~~~~ DEBUG looking for $82ACE3"
 .screen_type : dw .map_screen, .equip_screen, .options_screen
 
 .map_screen     : dw .map_load, .map_in, .map, .map_out
 .equip_screen   : dw .equip_load, .equip_in, .equip, .equip_out
 .options_screen : dw .options_load, .options_in, .options, .options_out
 
+print pc, " ~~~~~~~~~~~~~~~~~~~~~~~~~~ DEBUG looking for $82ACE3"
 .check_input
 	JSR $A59A								;draw the button sprites
 	JSR .input_start : BCS +				;checks for start button input
@@ -413,10 +415,10 @@ Subscreen:
 				CMP !C_B_L : BEQ .aim_down
 				CMP !C_B_R : BNE .input_end
 .aim_up
-	LDA .move_right,x : BMI .input_end : STA !W_Pause_screen_tar
+	LDA .move_right,x : BMI .input_end : STA !W_Pause_screen_tar ; added .l so that asar output matches xkas output
 	LDA #$0002 : BRA +
 .aim_down	
-	LDA .move_left,x : BMI .input_end : STA !W_Pause_screen_tar
+	LDA .move_left,x : BMI .input_end : STA !W_Pause_screen_tar ; added .l so that asar output matches xkas output
 	LDA #$0001
 	+
 	STA $0751								;which button lights up for changing screens
@@ -588,7 +590,7 @@ Subscreen_tilemap_transfer:
 	
 .buttons
 	LDA !W_Pause_screen : ASL : TAX
-	LDA .source_tiles,x
+	LDA.l .source_tiles,x ; added .l so that asar output matches xkas output
 	+
 	STA !src
 	LDA #$0080 : STA !amt

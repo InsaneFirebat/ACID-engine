@@ -313,7 +313,7 @@ Morph_flash:
 	STZ !Index							;this ensures you get 00C0 instead of XXC0
 	SEP #$20
 	
-	LDA .palette,x : STA !Index
+	LDA.l .palette,x : STA !Index ; added .l so that asar output matches xkas output
 	LDA !W_Hyper_beam : BEQ +
 	REP #$20 : LDA #$A340 : BRA ++		;if hyper beam is on, we'll use the rainbow palette for morph flash
 	+
@@ -726,7 +726,7 @@ Get_hyper_index:						;[Return: Index into hyper beam's palette glow in Y]
 	TRB !W_Hyper_index				;this resets the bits on the address that are held in A, effectively STZ just the second byte
 	+
 	TAX
-	LDA .hyper_table,x : AND #$00FF : TAY
+	LDA.l .hyper_table,x : AND #$00FF : TAY ; added .l so asar output matches xkas output
 	LDA !W_Hyper_index : AND #$FF00 ;the first byte acts as a delay for the second byte to increase
 	CMP !CycleSpeed : BMI +				;this is in 16bit instead of 8bit because it doesn't save much if any space and wastes cycles
 	TRB !W_Hyper_index				;same trick with TRB here but with only the first byte

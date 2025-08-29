@@ -440,7 +440,7 @@ Bomb_block:
 	LSR : TAX
 	LDA !W_Room_bts,x : AND #$0007		;the bts for bomb blocks, not including chain blocks, is 0-7
 	ASL A : TAX
-	LDA .bomb_type,x					;this table has the plms that reveal the tile type, normally only used when respawning the blocks
+	LDA.l .bomb_type,x					;this table has the plms that reveal the tile type, normally only used when respawning the blocks ; added .l so that asar output matches xkas output
 	STA !P_Instr_next,y					;but this way it'll just turn the block into the correct type and graphic if shot
 	RTS
 

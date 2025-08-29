@@ -5,8 +5,8 @@ org $818A3F : LDY.w Flare_type,x
 
 ; these are all for the new save file routines that store extra data
 org $81B2CB : JMP File_new_game
-org $819A47 : LDA File_SRAMAddr,X : Skip 7 : LDA File_SRAMAddr,X : Skip 11 : CPY #$0A00
-org $819CAE : LDA File_SRAMAddr,X : Skip 12 : CPY #$0A00
+org $819A47 : LDA.l File_SRAMAddr,X : Skip 7 : LDA.l File_SRAMAddr,X : Skip 11 : CPY #$0A00 ; added .l so that asar output matches xkas output
+org $819CAE : LDA.l File_SRAMAddr,X : Skip 12 : CPY #$0A00 ; added .l so that asar output matches xkas output
 org $818000 : JMP File_save_game
 org $818085 : JMP File_load_game
 
@@ -152,7 +152,7 @@ File:
 	LDA !W_Region : STA $D918
 	
 	;move the plm bits, event bits, door bits, boss bits, and option bits to sram
-	LDX !SaveFile : LDA .SRAMAddr,x : TAX
+	LDX !SaveFile : LDA.l .SRAMAddr,x : TAX ; added .l so asar output matches xkas output
 	LDY #$0000
 	-
 	LDA.w !W_SRAM_data,y : STA $700000,x : JSR .add_checksum
@@ -195,7 +195,7 @@ File:
 	AND #$0003 : ASL : STA !SaveFile : TAX
 	
 	;move the plm bits, event bits, door bits, boss bits, and option bits to wram
-	LDA .SRAMAddr,x : STA !SRAMAddr : TAX
+	LDA.l .SRAMAddr,x : STA !SRAMAddr : TAX ; added .l so asar output matches xkas output
 	LDY #$0000
 	-
 	LDA $700000,x : STA.w !W_SRAM_data,y : JSR .add_checksum
